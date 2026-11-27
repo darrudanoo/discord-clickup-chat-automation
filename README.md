@@ -1,5 +1,17 @@
 # Discord para ClickUp no umbrelOS
 
+**Português** · [English](README.en.md)
+
+## Por que criamos esta integração
+
+Queríamos receber avisos de commits, releases, issues, pull requests e outros eventos do GitHub no Chat do ClickUp, onde o time de desenvolvimento já se comunica. Configurar essa entrega direta por webhook no ClickUp era trabalhoso e ainda exigia uma ferramenta intermediária.
+
+O envio do GitHub para um canal do Discord já funcionava bem. Criamos este app para reaproveitar esse fluxo e encaminhar cada mensagem nova do canal do Discord ao Chat do ClickUp. A configuração entre GitHub e Discord define quais eventos chegam ao canal.
+
+**GitHub → Discord → Chat do ClickUp**
+
+## O que o app faz
+
 App para encaminhar mensagens novas de um canal do Discord para um canal do ClickUp Chat. A configuração e o estado da integração ficam no painel web. O serviço acompanha o Discord no Umbrel e guarda a fila no disco local.
 
 ## Instalar no Umbrel
