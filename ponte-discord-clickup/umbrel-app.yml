@@ -1,0 +1,31 @@
+manifestVersion: 1
+id: ponte-discord-clickup
+name: Discord para ClickUp
+tagline: Encaminhe mensagens do Discord para o Chat do ClickUp
+icon: https://raw.githubusercontent.com/darrudanoo/discord-clickup-chat-automation/refs/heads/main/ponte-discord-clickup/container/assets/icon.svg
+category: productivity
+version: "1.0.0"
+port: 32914
+description: >-
+  Encaminhe as mensagens novas de um canal de texto do Discord para o Chat do
+  ClickUp. Abra o painel no Umbrel, informe os dois tokens e os três IDs e
+  acompanhe o estado das conexões. Avisos do GitHub mantêm o nome do usuário,
+  o título e os commits clicáveis. A fila fica no seu Umbrel e aguarda
+  novas tentativas quando o ClickUp está temporariamente indisponível.
+developer: "darrudanoo"
+website: https://github.com/darrudanoo/discord-clickup-chat-automation
+submitter: "darrudanoo"
+submission: https://github.com/darrudanoo/discord-clickup-chat-automation
+repo: https://github.com/darrudanoo/discord-clickup-chat-automation
+support: https://github.com/darrudanoo/discord-clickup-chat-automation/issues
+gallery:
+  - https://raw.githubusercontent.com/darrudanoo/discord-clickup-chat-automation/refs/heads/main/ponte-discord-clickup/gallery/01-configuracao.png
+  - https://raw.githubusercontent.com/darrudanoo/discord-clickup-chat-automation/refs/heads/main/ponte-discord-clickup/gallery/02-encaminhamento.png
+  - https://raw.githubusercontent.com/darrudanoo/discord-clickup-chat-automation/refs/heads/main/ponte-discord-clickup/gallery/03-manual.png
+releaseNotes: >-
+  Primeira versão com configuração no navegador, estado da origem e do destino,
+  persistência da fila e manual em português.
+dependencies: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""

@@ -1,0 +1,71 @@
+<section class="introduction">
+  <h1>Configurar encaminhamento</h1>
+  <p>Envie as mensagens novas de um canal do Discord para o Chat do ClickUp.</p>
+</section>
+$notice
+<div class="dashboard">
+  <form class="panel setup" action="/config" method="post" autocomplete="off">
+    <input type="hidden" name="csrf" value="$csrf">
+    <section class="form-section" aria-labelledby="discord-section">
+      <div class="section-head">
+        <span class="service-symbol source-symbol" aria-hidden="true">↳</span>
+        <div><h2 id="discord-section">Discord</h2><p>Origem das mensagens</p></div>
+      </div>
+      <div class="fields">
+        <label>Token do bot
+          <input name="discord_token" type="password" autocomplete="new-password" maxlength="512" spellcheck="false" placeholder="$discord_token_hint" aria-describedby="discord-token-hint">
+          <small id="discord-token-hint">Gerado no Portal de Desenvolvedores, na seção Bot.</small>
+        </label>
+        <label>ID do canal
+          <input name="discord_channel_id" value="$discord_channel_id" type="text" required inputmode="numeric" maxlength="19" spellcheck="false" placeholder="Cole o ID do canal" aria-describedby="discord-channel-hint">
+          <small id="discord-channel-hint">Use Copiar ID do canal no Discord.</small>
+        </label>
+      </div>
+    </section>
+    <section class="form-section" aria-labelledby="clickup-section">
+      <div class="section-head">
+        <span class="service-symbol target-symbol" aria-hidden="true">↗</span>
+        <div><h2 id="clickup-section">ClickUp</h2><p>Destino no Chat</p></div>
+      </div>
+      <div class="fields">
+        <label class="full-field">Token pessoal
+          <input name="clickup_token" type="password" autocomplete="new-password" maxlength="512" spellcheck="false" placeholder="$clickup_token_hint" aria-describedby="clickup-token-hint">
+          <small id="clickup-token-hint">Use uma conta com permissão para escrever no Chat de destino.</small>
+        </label>
+        <label>ID do espaço de trabalho
+          <input name="clickup_workspace_id" value="$clickup_workspace_id" type="text" required inputmode="numeric" maxlength="19" spellcheck="false" placeholder="Cole o ID do espaço">
+        </label>
+        <label>ID do canal do Chat
+          <input name="clickup_channel_id" value="$clickup_channel_id" type="text" required maxlength="200" spellcheck="false" placeholder="Cole o ID do Chat">
+        </label>
+      </div>
+    </section>
+    <div class="form-footer">
+      <a href="/manual">Onde encontro cada dado?</a>
+      <button type="submit">Salvar configuração</button>
+    </div>
+  </form>
+  <aside class="panel status-panel" aria-labelledby="status-title" data-status>
+    <h2 id="status-title">Estado da integração</h2>
+    <div class="status-row" data-state="$state">
+      <span class="status-dot" aria-hidden="true"></span>
+      <div>
+        <strong>Origem · Discord</strong>
+        <p data-source aria-live="polite">$source</p>
+        <p data-detail>$detail</p>
+      </div>
+    </div>
+    <div class="status-row" data-delivery-state="$delivery_state">
+      <span class="status-dot" aria-hidden="true"></span>
+      <div>
+        <strong>Destino · ClickUp</strong>
+        <p data-delivery aria-live="polite">$delivery</p>
+        <p data-last-delivery></p>
+      </div>
+    </div>
+    <div class="test-help">
+      <strong>Primeiro envio</strong>
+      <p>Depois de salvar, envie uma mensagem nova no canal do Discord e confira o Chat de destino.</p>
+    </div>
+  </aside>
+</div>

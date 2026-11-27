@@ -1,0 +1,77 @@
+name: Validar e publicar imagem
+
+on:
+  pull_request:
+  push:
+    branches: ['**']
+    tags: ['v*.*.*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CONTAINER_DIR: ponte-discord-clickup/container
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Instalar dependências de teste
+        run: python -m pip install -r "$CONTAINER_DIR/requirements.txt" PyYAML
+      - name: Validar catálogo e testar configuração e encaminhamento
+        env:
+          PONTE_EXPECTED_REPO: ${{ github.repository }}
+        run: python -m unittest discover -s ponte-discord-clickup/tests -v
+      - name: Construir contêiner e verificar inicialização
+        run: |
+          docker build -t ponte-local "$CONTAINER_DIR"
+          docker volume create ponte-teste
+          trap 'docker rm -f ponte-teste >/dev/null 2>&1 || true; docker volume rm ponte-teste >/dev/null 2>&1 || true' EXIT
+          docker run -d --name ponte-teste --read-only --tmpfs /tmp \
+            --security-opt no-new-privileges --mount source=ponte-teste,target=/data \
+            -p 127.0.0.1:18080:8080 ponte-local
+          curl --fail --silent --show-error --retry 20 --retry-all-errors --retry-delay 1 http://127.0.0.1:18080/healthz
+          curl --fail --silent http://127.0.0.1:18080/ | grep -q 'Configurar encaminhamento'
+          docker exec -u 1000:1000 ponte-teste test -w /data/queue
+
+  publicar:
+    if: (github.event_name == 'push' && github.ref_type == 'tag') || (github.event_name == 'workflow_dispatch' && github.ref_name == github.event.repository.default_branch)
+    needs: validar
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: docker/setup-qemu-action@v4
+        with:
+          platforms: arm64
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publicar imagem para AMD64 e ARM64
+        run: |
+          version=$(sed -n 's/^version: "\([0-9.]*\)"$/\1/p' ponte-discord-clickup/umbrel-app.yml)
+          test -n "$version"
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then test "$GITHUB_REF_NAME" = "v$version"; fi
+          image="ghcr.io/${GITHUB_REPOSITORY,,}:$version"
+          docker buildx build --platform linux/amd64,linux/arm64 \
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.version=$version" \
+            --tag "$image" --push "$CONTAINER_DIR"
+          docker buildx imagetools inspect "$image"
+          echo "Imagem $image" >> "$GITHUB_STEP_SUMMARY"

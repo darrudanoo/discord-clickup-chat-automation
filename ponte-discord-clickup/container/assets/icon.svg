@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Discord para ClickUp">
+  <defs><linearGradient id="bg" x2="1" y2="1" gradientUnits="objectBoundingBox">
+    <stop stop-color="#263fb5"/><stop offset="1" stop-color="#5655d8"/>
+  </linearGradient></defs>
+  <rect width="256" height="256" rx="57" fill="url(#bg)"/>
+  <path d="M66 77a18 18 0 0 1 18-18h87a18 18 0 0 1 18 18v48a18 18 0 0 1-18 18h-62l-31 22v-23a18 18 0 0 1-12-17z" fill="#fff" opacity=".96"/>
+  <path d="M101 100h55m-17-16 17 16-17 16" fill="none" stroke="#3b4ac4" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M122 173h50l-15 16m15-16-15-16" fill="none" stroke="#b5c6ff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

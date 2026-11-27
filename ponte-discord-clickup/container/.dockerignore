@@ -1,0 +1,10 @@
+**
+!Dockerfile
+!requirements.txt
+!relay.py
+!server.py
+!manual.md
+!assets
+!assets/**
+!views
+!views/**

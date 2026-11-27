@@ -1,0 +1,7 @@
+**/config.toml
+**/data/
+**/*.sqlite3*
+**/.env
+**/.venv/
+**/__pycache__/
+**/.config-*
